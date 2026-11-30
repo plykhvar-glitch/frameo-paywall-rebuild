@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — Frameo</title>
+<meta name="description" content="Frameo+ and Premium, rebuilt as one upgrade sheet that opens on the photo, video or calendar the free plan just stopped. A growth audit by Adapty.">
+<link rel="icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Shell: frameo.com — white page, ink #1D1D1F, the red speech-frame mark, their cream #FAF0E6, one accent: Frameo red #FF2B3D.
+   Phone: Frameo as it ships — the white upgrade sheet over the dimmed app, pink-tinted selected card, red pill button. */
+:root{
+  color-scheme:only light;
+  --ink:#1D1D1F; --ink-soft:#2A2429; --muted:rgba(29,29,31,.58); --faint:rgba(29,29,31,.2); --line:rgba(29,29,31,.09);
+  --soft:#FCF7F2; --cream:#FAF0E6; --cream2:#F2E2D2; --white:#FFFFFF;
+  --gold:#1D1D1F; --gold-lift:#E0182A; --gold-soft:#FFE3E5; --deep:#1D1D1F; --ylw:#FFD23F;
+  --f:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* ---- top bar ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 22px;height:60px;display:flex;align-items:center;gap:14px;background:rgba(250,240,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 1px 0 var(--line)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 16px;gap:8px}}
+.logo-fr{height:24px;width:auto;flex:none}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:14px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px}
+.tabs button{height:40px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted)}
+@media(max-width:400px){.tabs button{padding:0 11px;font-size:14px}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,32,.1)}
+.demo{height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.demo:hover{background:var(--gold-lift)}
+@media(max-width:560px){.nav .demo{display:none}}
+.view{display:none}.view.on{display:block}
+
+/* ======================= OVERVIEW ======================= */
+/* hero: your kitchen, a frame on the counter, your photos rising like they arrive on it */
+.sky{background:#1D1D1F}
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;color:#fff;min-height:720px;display:flex;align-items:flex-end}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,29,31,.96) 0%,rgba(29,29,31,.72) 50%,rgba(29,29,31,.15) 100%);pointer-events:none;z-index:1}
+.rise{position:absolute;right:2%;top:0;bottom:0;width:min(620px,54vw);pointer-events:none;overflow:hidden}
+.rise .ls{position:absolute;width:150px;height:150px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.18);opacity:0;animation:up 21s linear infinite}
+@keyframes up{0%{transform:translateY(780px);opacity:0}8%{opacity:.75}85%{opacity:.75}100%{transform:translateY(-260px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rise .ls{animation:none;opacity:.35;transform:translateY(calc(var(--k,1) * 160px))}}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end;padding-top:190px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:170px;padding-bottom:36px}}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:600}
+.hero h1{font-size:clamp(34px,4.4vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.035em;margin-top:16px;max-width:860px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#FF2B3D}
+.hero .lead{font-size:clamp(17px,1.7vw,19px);line-height:1.55;margin-top:20px;max-width:690px;color:rgba(255,255,255,.9)}
+.cta-row{display:flex;gap:14px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-w{height:50px;padding:0 24px;border-radius:999px;background:#FF2B3D;color:#fff;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.btn-w:hover{background:#E0182A}
+.btn-o{height:50px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:17px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:rgba(255,255,255,.26)}
+.byline{margin-top:16px;font-size:14px;color:rgba(255,255,255,.72)}
+.fan{position:relative;height:430px}
+.fan img{position:absolute;width:190px;aspect-ratio:1320/2868;object-fit:cover;object-position:top;border-radius:20px;border:4px solid #fff;box-shadow:0 24px 60px rgba(40,12,12,.45);background:#fff}
+.fan .j{width:84px;height:84px;border-radius:20px;border:0;aspect-ratio:auto;left:40%;bottom:-6px;z-index:4;box-shadow:0 12px 30px rgba(40,12,12,.4)}
+@media(max-width:900px){.fan{height:300px}.fan img{width:130px;border-width:3px;border-radius:14px}.fan .j{width:62px;height:62px;border-radius:15px}}
+
+.stats{margin:12px 12px 0;border-radius:20px;background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:#FF2B3D}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.35}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat b{font-size:30px}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-size:clamp(30px,3.9vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.035em;max-width:940px;color:var(--ink)}
+.sec-h b{font-weight:800;color:var(--muted)}
+.sec-p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lift);font-weight:700;margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.flowp b{font-weight:700;color:var(--ink)}
+.flowp .k2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:8px}
+.note{background:var(--cream);border-radius:16px;padding:22px 24px}
+.note h4{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.note p{font-size:15px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* your ads */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+@media(max-width:860px){.entries{grid-template-columns:1fr}}
+.en{background:var(--cream);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;text-align:left;cursor:pointer;transition:background .15s}
+.en:hover{background:var(--cream2)}
+.en .pv{height:300px;border-radius:14px;overflow:hidden;position:relative;background:#0A1640}
+.en .pv video,.en .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.en .pv img.st{object-position:top}
+.en .pv .lk{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(18,24,40,.18)}
+.en .pv .lk i{width:8px;height:8px;border-radius:50%;background:#FF3B30;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.en h4{font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.en p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.en p q{color:var(--ink);font-weight:600}
+.en u{font-size:14.5px;font-weight:600;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--faint)}
+.asa{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.asa span{background:var(--cream);border-radius:999px;padding:5px 12px;font-weight:600;color:var(--ink-soft)}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--soft)}
+@media(max-width:600px){.it{grid-template-columns:40px 1fr;gap:10px}}
+.it .em{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:-.02em;padding-top:2px}
+.it h3{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.it p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:var(--gold-soft);color:#C8102E;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14.5px}
+.out small{font-weight:500;font-size:12.5px}
+.see{font-size:14.5px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px}
+.osh>.ph{position:absolute;left:50%;top:26px;width:290px;transform:translateX(-50%);border-radius:28px;box-shadow:0 24px 60px rgba(40,12,12,.45)}
+.osh{background:#1D1D1F}.osh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,29,31,.99) 38%,rgba(29,29,31,0) 76%)}
+.osh>*:not(.ph){position:relative;z-index:2}
+.osh .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.osh h3{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:8px;line-height:1.15;max-width:460px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 20px;min-width:130px}
+.osh .nums b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#FF2B3D}
+.osh .nums span{font-size:13.5px;color:rgba(255,255,255,.85)}
+.osh .cap{font-size:14.5px;color:rgba(255,255,255,.82);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--cream);border-radius:20px;padding:24px 26px;flex:1}
+.do .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lift);font-weight:700;margin-bottom:6px}
+.do h4{font-size:20px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.do p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:52px;padding:0 26px;border-radius:999px;background:var(--gold);color:#fff;font-size:17px;font-weight:700;display:inline-flex;align-items:center}
+.btn-l{height:52px;padding:0 24px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:17px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv>h1{font-size:clamp(32px,4.4vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.035em;color:var(--ink)}
+.pwv>h1 b{font-weight:800;color:var(--muted)}
+.pwv .sub{font-size:18px;color:var(--muted);margin-top:14px;max-width:860px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,32,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--gold)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 18px;border-radius:999px;background:var(--cream);font-size:15px;font-weight:600;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--cream2)}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:15.5px;color:var(--muted);min-height:24px;max-width:900px}
+.stcap b{font-weight:700;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:#FF2B3D;transition:width .4s}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;height:auto}.dcap-in{height:auto;min-height:58px;padding:10px 14px;font-size:14px}.dcap-in .pr{width:60px}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--cream);font-size:13.5px;font-weight:600;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill .mt{height:24px;padding:0 10px;border-radius:99px;background:var(--ring);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;flex:none}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(30,30,32,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(30,30,32,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px);min-height:62px}
+.tlab b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:700}
+.tlab span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ans{margin-top:10px;width:calc(390px * var(--sc));background:var(--cream);border-radius:16px;padding:8px;display:grid;grid-template-columns:1.35fr 1fr;gap:6px;text-align:left}
+.ans label{display:flex;flex-direction:column;font-size:10.5px;color:var(--muted);background:var(--white);border-radius:10px;padding:5px 10px 4px;min-width:0}
+.ans select{font-size:13.5px;font-weight:600;color:var(--ink);padding:1px 0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23777' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 2px center no-repeat;width:100%;padding-right:14px;text-overflow:ellipsis}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(30,30,32,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--cream);border-radius:16px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--cream2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lift);font-weight:700}
+.idea h3{font-size:19px;font-weight:700;letter-spacing:-.015em;margin-top:4px;line-height:1.3;color:var(--ink)}
+.idea p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:20px;padding:30px 32px;margin-top:40px;flex-wrap:wrap}
+.qr>*{position:relative;z-index:2}
+.qr .masc{position:absolute;right:170px;top:-30px;width:260px;opacity:.35;z-index:1}
+.qr img.code{width:135px;height:135px;background:#fff;border-radius:12px;image-rendering:pixelated;padding:0}
+.qr h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.qr p{font-size:15px;color:rgba(255,255,255,.88);margin-top:4px;max-width:480px}
+.qr .demo{margin-left:auto;background:#FF2B3D;color:#fff;height:48px;padding:0 24px;font-size:16px}
+@media(max-width:1080px){.qr img.code,.qr .masc{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+
+
+.logo-fr{height:22px;width:auto;flex:none}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-frame::after{background:linear-gradient(90deg,rgba(29,29,31,.95) 0%,rgba(29,29,31,.78) 48%,rgba(29,29,31,.25) 100%)}
+.rise .ls{border:5px solid #151515;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.en .pv{background:#FAF0E6}
+/* ---- inside the phone: Frameo as it ships. Every internal class is fr- ---- */
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only light;
+  --c-bg:#FFFFFF; --c-dim:#C9C9C9; --c-card:#FFFBFB; --c-seg:#F0F0F0; --c-segon:#FDE3E6; --c-ink:#111111; --c-ink2:#333333; --c-mute:#848484; --c-line:#EBEBEB; --c-red:#FF2B3D; --c-pink:#FFE6E6; --c-chip:#E5E5E5;
+  --word:url(img/word.svg);
+  background:var(--c-bg);color:var(--c-ink);font-family:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',sans-serif;display:flex;flex-direction:column}
+.phone.dk .scr{--c-bg:#1C1C1E; --c-dim:#000000; --c-card:#2A1C1E; --c-seg:#2C2C2E; --c-segon:#4A1F25; --c-ink:#F5F5F7; --c-ink2:#D8D8DC; --c-mute:#98989F; --c-line:#38383A; --c-pink:#3D2226; --c-chip:#3A3A3C; --word:url(img/word.svg)}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--c-ink)}
+.sb.w{color:#fff}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;position:relative;z-index:4}
+.toast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%) translateY(10px);background:rgba(17,17,17,.94);color:#fff;font:600 13px/1.3 -apple-system,'Inter',sans-serif;padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,43,61,.95)}100%{box-shadow:0 0 0 16px rgba(255,43,61,0)}}
+.phone.pulse{animation:pring 1.6s ease-out 2}
+@keyframes pring{0%{box-shadow:0 0 0 0 rgba(255,43,61,.9)}100%{box-shadow:0 0 0 26px rgba(255,43,61,0)}}
+.fr-tap{animation:tapme 1.8s ease-out infinite}
+@keyframes tapme{0%{box-shadow:0 0 0 0 rgba(255,43,61,.7)}70%,100%{box-shadow:0 0 0 12px rgba(255,43,61,0)}}
+.fr-word{display:block;width:74px;height:20px;background:var(--word) center/contain no-repeat}
+
+/* today: your paywall as captured */
+.fr-cap{position:relative;flex:1;min-height:0;cursor:pointer;background:#fff}
+.fr-cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.fr-cap .tdots{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;gap:5px;z-index:3}
+.fr-cap .tdots i{width:6px;height:6px;border-radius:3px;background:rgba(17,17,17,.3)}
+.fr-cap .tdots i.on{width:18px;background:#FF2B3D}
+.fr-today{position:absolute;left:12px;right:12px;bottom:118px;z-index:3;border:1.5px dashed rgba(17,17,17,.5);border-radius:12px;padding:9px 11px;text-align:center;font-size:11.5px;line-height:1.5;color:#111;background:rgba(255,255,255,.94)}
+
+/* step 1: the moment Free stops them, in your app */
+.fr-app{display:flex;flex-direction:column;height:100%;background:var(--c-bg)}
+.fr-top{height:44px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--c-line)}
+.fr-top .r{position:absolute;right:18px;top:12px;width:22px;height:22px;color:var(--c-ink)}
+.fr-top .l{position:absolute;left:16px;top:11px;width:22px;height:22px;color:var(--c-ink)}
+.fr-top h5{font-size:17px;font-weight:600}
+.fr-big{position:relative;height:270px;background:#ddd;flex:none}
+.fr-big img{width:100%;height:100%;object-fit:cover}
+.fr-big .tm{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px}
+.fr-big .pl{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:#111}
+.fr-tools{display:flex;align-items:center;gap:8px;padding:10px 14px}
+.fr-tools .all{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--c-line);font-size:14px;display:flex;align-items:center;gap:6px}
+.fr-tools .cnt{margin-left:auto;height:30px;padding:0 12px;border-radius:999px;background:var(--c-red);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center}
+.fr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.fr-grid figure{position:relative;aspect-ratio:1;overflow:hidden;background:#eee}
+.fr-grid img{width:100%;height:100%;object-fit:cover}
+.fr-grid .ck{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:var(--c-red);color:#fff;display:grid;place-items:center;border:1.5px solid #fff}
+.fr-grid .ck svg{width:11px;height:11px}
+.fr-grid .cam{background:var(--c-red);display:grid;place-items:center;color:#fff}
+.fr-grid .cam svg{width:34px;height:34px}
+.fr-limit{position:absolute;left:12px;right:12px;bottom:96px;z-index:5;background:var(--c-bg);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:13px 14px;display:flex;gap:11px;align-items:center}
+.fr-limit i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c-pink);color:var(--c-red);display:grid;place-items:center}
+.fr-limit i svg{width:19px;height:19px}
+.fr-limit b{display:block;font-size:14.5px}
+.fr-limit span{display:block;font-size:12.5px;color:var(--c-mute);line-height:1.35}
+.fr-next{position:absolute;right:16px;bottom:30px;z-index:6;height:46px;padding:0 20px;border-radius:999px;background:var(--c-red);color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;gap:6px}
+.fr-tabs{position:absolute;left:12px;right:96px;bottom:24px;height:58px;border-radius:999px;background:color-mix(in srgb,var(--c-bg) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(0,0,0,.12);display:flex;justify-content:space-around;align-items:center;font-size:10px;font-weight:600;z-index:4}
+.fr-tabs div{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c-ink)}
+.fr-tabs div.on{color:var(--c-red)}
+.fr-tabs svg{width:20px;height:20px}
+.fr-trim{margin:14px 14px 0;height:52px;border-radius:10px;overflow:hidden;position:relative;display:flex}
+.fr-trim img{flex:1;min-width:0;height:100%;object-fit:cover;filter:saturate(.9)}
+.fr-trim .win{position:absolute;left:0;top:0;bottom:0;width:21%;border:3px solid #FFC400;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.45)}
+.fr-tl{display:flex;justify-content:space-between;font-size:12px;color:var(--c-mute);padding:6px 16px 0}
+.fr-cal{padding:14px 16px 0}
+.fr-cal h6{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-mute);font-weight:600;margin:12px 0 8px}
+.fr-calrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-line);font-size:15.5px}
+.fr-calrow .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.fr-calrow small{display:block;font-size:12.5px;color:var(--c-mute)}
+.fr-calrow .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--c-red);color:#fff;display:grid;place-items:center}
+.fr-calrow .ok svg{width:12px;height:12px}
+.fr-calrow.add{color:var(--c-red);font-weight:600;cursor:pointer}
+.fr-calrow.add .pl{width:28px;height:28px;border-radius:50%;background:var(--c-pink);display:grid;place-items:center;flex:none}
+.fr-week{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.fr-week>div{background:var(--c-seg);border-radius:10px;padding:8px 7px;font-size:11px;min-height:96px}
+.fr-week b{display:block;font-size:11.5px;margin-bottom:5px}
+.fr-week em{display:block;font-style:normal;border-radius:6px;padding:3px 5px;margin-top:4px;font-size:10.5px;line-height:1.25}
+
+/* the paywall: your sheet over the dimmed app */
+.fr-pw{display:flex;flex-direction:column;height:100%;background:var(--c-dim)}
+.fr-sheet{flex:1;min-height:0;margin-top:8px;background:var(--c-bg);border-radius:34px 34px 0 0;display:flex;flex-direction:column;position:relative}
+.fr-x{position:absolute;right:16px;top:14px;z-index:5;width:30px;height:30px;border-radius:50%;background:var(--c-seg);display:grid;place-items:center;color:var(--c-ink2)}
+.fr-x svg{width:13px;height:13px}
+.fr-grab{width:38px;height:5px;border-radius:3px;background:var(--c-chip);margin:8px auto 0}
+.fr-h{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.18;text-align:center;padding:22px 34px 0;text-wrap:balance;border-radius:12px}
+.fr-sub{font-size:15.5px;color:var(--c-mute);text-align:center;line-height:1.35;padding:8px 26px 0;text-wrap:balance}
+.fr-lead{margin:16px 16px 0;border-radius:18px}
+.fr-strip{display:flex;gap:4px;overflow:hidden;border-radius:14px}
+.fr-strip figure{position:relative;flex:1;min-width:0;height:62px}
+.fr-strip img{width:100%;height:100%;object-fit:cover}
+.fr-strip figure.off img{opacity:.35}
+.fr-strip .more{flex:1;min-width:0;height:62px;background:var(--c-seg);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--c-ink2)}
+.fr-bar{margin-top:10px;display:grid;grid-template-columns:10fr 24fr;height:30px;border-radius:999px;overflow:hidden;font-size:12px;font-weight:700}
+.fr-bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.fr-bar .a{background:var(--c-seg);color:var(--c-mute)}
+.fr-bar .b{background:var(--c-red);color:#fff}
+.fr-bar.v{grid-template-columns:15fr 57fr}
+.fr-vid{position:relative;height:118px;border-radius:14px;overflow:hidden}
+.fr-vid img{width:100%;height:100%;object-fit:cover}
+.fr-vid .tm{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:7px}
+.fr-vid .pl{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#111}
+.fr-cl{background:var(--c-seg);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.fr-cl>div{display:flex;align-items:center;gap:9px;font-size:13.5px}
+.fr-cl i{width:11px;height:11px;border-radius:50%;flex:none}
+.fr-cl small{margin-left:auto;font-size:11.5px;color:var(--c-mute)}
+.fr-cl .cd{font-weight:600}
+.fr-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fr-tri>div{background:var(--c-seg);border-radius:14px;padding:10px 8px;text-align:center;font-size:11.5px;color:var(--c-mute);line-height:1.3}
+.fr-tri b{display:block;font-size:17px;color:var(--c-red);margin-bottom:2px}
+.fr-seg{display:grid;grid-template-columns:1fr 1fr;margin:18px 16px 0;height:44px;border-radius:999px;background:var(--c-seg);padding:3px}
+.fr-seg button{border-radius:999px;font-size:17px;font-weight:500;color:var(--c-ink2);display:flex;align-items:center;justify-content:center;gap:8px}
+.fr-seg button.on{background:var(--c-segon);color:var(--c-red)}
+.fr-seg .off{font-size:13px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--c-chip);color:var(--c-mute)}
+.fr-seg button.on .off{background:#F6C3CA;color:var(--c-red)}
+.fr-plans{padding:14px 16px 0;display:flex;flex-direction:column;gap:16px}
+.fr-plan{position:relative;text-align:left;border-radius:22px;border:1.5px solid var(--c-line);padding:16px 14px 6px;background:var(--c-bg);width:100%}
+.fr-plan.on{border:3px solid var(--c-red);background:var(--c-card);padding:14.5px 12.5px 4.5px}
+.fr-plan .tp{display:flex;gap:11px;align-items:flex-start}
+.fr-plan .rd{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--c-chip);margin-top:1px;display:grid;place-items:center;color:#fff}
+.fr-plan.on .rd{background:var(--c-red);border-color:var(--c-red)}
+.fr-plan .rd svg{width:14px;height:14px}
+.fr-plan .nm{flex:1;min-width:0}
+.fr-plan .nm b{display:block;font-size:19px;font-weight:600;color:var(--c-ink)}
+.fr-plan .nm span{display:block;font-size:13.5px;color:var(--c-mute);line-height:1.3;margin-top:3px}
+.fr-plan .pr{flex:none;text-align:right;font-size:23px;font-weight:500;color:var(--c-ink);line-height:1.1}
+.fr-plan .pr small{display:block;font-size:14px;color:var(--c-mute);font-weight:400;margin-top:3px}
+.fr-plan .pm{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:700;color:var(--c-red);background:var(--c-pink);padding:3px 8px;border-radius:999px;border-radius:999px}
+.fr-plan .bv{position:absolute;right:20px;top:-13px;height:25px;padding:0 11px;border-radius:999px;background:var(--c-red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;display:flex;align-items:center}
+.fr-feat{margin-top:12px;border-top:1px solid var(--c-line);padding-top:4px}
+.fr-feat>div{display:flex;align-items:center;gap:11px;padding:6px 0;font-size:14.5px;color:var(--c-ink)}
+.fr-feat .ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c-pink);color:var(--c-red);display:grid;place-items:center}
+.fr-feat .ic svg{width:17px;height:17px}
+.fr-feat .in{flex:none;width:17px;height:17px;border-radius:50%;border:1.2px solid var(--c-mute);color:var(--c-mute);font-size:10px;display:grid;place-items:center;font-style:normal}
+.fr-feat .fv{margin-left:auto;flex:none;font-size:11.5px;color:var(--c-mute);background:var(--c-seg);padding:3px 8px;border-radius:999px;white-space:nowrap;border-radius:999px}
+.fr-feat .fv s{text-decoration-thickness:1px}
+.fr-feat .lead{font-weight:600}
+.fr-proof{margin:18px 16px 0;padding:14px;border-radius:18px;background:var(--c-seg)}
+.fr-proof .t{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--c-mute);flex-wrap:wrap}
+.fr-proof .t b{font-size:19px;color:var(--c-ink)}
+.fr-st{color:#FFB800;letter-spacing:1px;font-size:13px}
+.fr-proof q{display:block;margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--c-ink);quotes:"“" "”"}
+.fr-proof small{display:block;margin-top:5px;font-size:12px;color:var(--c-mute)}
+.fr-legal{font-size:10.5px;color:var(--c-mute);line-height:1.45;text-align:center;padding:14px 22px 16px}
+.fr-foot{border-top:1px solid var(--c-line);padding:10px 16px 26px;background:var(--c-bg)}
+.fr-near{font-size:12.5px;color:var(--c-mute);text-align:center;margin-bottom:8px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+.fr-near b{color:var(--c-ink)}
+.fr-btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:999px;background:var(--c-red);color:#fff;font:600 18px/1 -apple-system,'Inter',sans-serif}
+.fr-bill{font-size:12.5px;color:var(--c-mute);text-align:center;margin-top:9px;line-height:1.4;border-radius:8px}
+.fr-bill b{color:var(--c-ink2);font-weight:600}
+
+/* step 4: sent, on their frame */
+.fr-sent{padding:16px}
+.fr-frame{margin:6px auto 0;width:300px;height:200px;border-radius:12px;background:#151515;padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.25);position:relative}
+.fr-frame img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.fr-frame .lbl{position:absolute;left:20px;bottom:20px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px}
+.fr-frame .cal{position:absolute;inset:12px;background:#fff;border-radius:3px;padding:10px;color:#111;font-size:11px;display:flex;flex-direction:column;gap:5px}
+.fr-frame .cal b{font-size:13px}
+.fr-frame .cal em{font-style:normal;border-radius:5px;padding:4px 6px}
+.fr-stat{margin-top:18px;border-radius:18px;background:var(--c-seg);padding:4px 14px}
+.fr-stat>div{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--c-line);font-size:14.5px}
+.fr-stat>div:last-child{border:0}
+.fr-stat small{display:block;font-size:12px;color:var(--c-mute)}
+.fr-stat .fi{flex:none;width:30px;height:38px;border:2px solid var(--c-ink);border-radius:4px;display:grid;place-items:center;color:var(--c-red)}
+.fr-stat .fi svg{width:14px;height:14px}
+.fr-stat .ok{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--c-red)}
+.fr-prog{height:6px;border-radius:3px;background:var(--c-line);overflow:hidden;margin-top:6px}
+.fr-prog i{display:block;height:100%;background:var(--c-red);width:100%;animation:prog 1.6s ease-out}
+@keyframes prog{from{width:8%}to{width:100%}}
+.fr-ok{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--c-pink);font-size:13.5px;color:var(--c-ink)}
+.fr-ok svg{flex:none;width:22px;height:22px;color:var(--c-red)}
+.fr-ok b{display:block;font-size:14.5px}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <img class="logo-fr" src="img/word.svg" alt="Frameo">
+  <span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button data-v="over" class="on">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</div></nav>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+  <header class="hero hero-frame sky">
+    <img class="hbg" src="img/kitchen.jpg" alt="" aria-hidden="true">
+    <div class="rise" id="rise" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · November 2026 · Prepared by Adapty</div>
+        <h1>Your free plan stops at the 11th photo. <em>The paywall says “Get more out of Frameo”.</em></h1>
+        <p class="lead">Frameo sends 10 photos at a time, 15-second videos and one calendar for free, and says it always will. People meet Frameo+ and Premium when they want one more: the whole holiday, the whole video, the school calendar too. Here is your same sheet, opening on what they just tried to send, with the plan that does it ticked, in your design, at your prices.</p>
+        <div class="cta-row">
+          <button class="btn-w" data-open="pw">Open the three paywalls</button>
+          <button class="btn-o" data-walk>▶ Watch the 30-second walkthrough</button>
+        </div>
+        <p class="byline">Built from your paywall in euros, your App Store listing and reviews, frameo.com and the Meta Ad Library.</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/as2.jpg" style="left:0;top:74px;transform:rotate(-8deg)" alt="">
+        <img src="img/as8.jpg" style="left:29%;top:14px;transform:rotate(-1deg);z-index:2" alt="">
+        <img src="img/as9.jpg" style="left:58%;top:84px;transform:rotate(7deg)" alt="">
+        <img class="j" src="img/icon.jpg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.9</b><span>from 461K ratings on the US App Store</span></div>
+    <div class="stat"><b>30M+</b><span>downloads, says your App Store listing</span></div>
+    <div class="stat"><b>10 · 15s · 1</b><span>where Free stops: photos at a time, video length, calendars</span></div>
+    <div class="stat"><b>14 days</b><span>free on both Frameo+ and Premium</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">We rebuilt your upgrade sheet around <b>what they just tried to send</b>.</h2>
+      <p class="sec-p">Adapty powers subscriptions for 30,000+ apps, so we see what moves purchases across the market. Nearly 500 apps build their paywalls and onboarding in Adapty Flow Builder, and millions of dollars in subscription revenue pass through it every month. For Frameo we looked at one thing: the Frameo+ and Premium sheet. Setup, pairing, sending and the free plan stay exactly as they are.</p>
+      <div class="flowp">
+        <div class="k2">Your upgrade sheet today</div>
+        <div><i>1</i><span>The free plan: 10 photos at a time, 15-second videos, one synced calendar, “and stays free”. <b>Kept, and now named on the sheet.</b></span></div>
+        <div><i>2</i><span>One sheet: “Get more out of Frameo”, a Yearly / Monthly toggle, Frameo+ ticked, Premium marked Best value, “Try 14 days for free”. <b>Kept, in the same order.</b></span></div>
+        <div><i>3</i><span>The same headline whatever they were doing. A reviewer says it comes “Every time I open the app.” <b>Now it opens on the photo, video or calendar Free just stopped.</b></span></div>
+        <div><i>4</i><span>The X. <b>Back to what they were sending. No second paywall.</b></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>Your white sheet over the dimmed app, Frameo red #FF2B3D, the pink-tinted selected card with its red check, pink icon circles, the Yearly / Monthly toggle with its “-28%” chip, the BEST VALUE pill and the red “Try 14 days for free”. Your photos and your “Send to” list come from your own App Store screenshots.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as published</h4><p>Frameo+ 1,99 € a month or 16,99 € a year, Premium 6,99 € or 59,99 €, as on your paywall and in the German App Store’s in-app purchases. 14 days free on both, as your listing says. 16,99 € a year is 1,42 € a month; 59,99 € is 5,00 €. No invented discount or timer.</p></div>
+      <div class="note"><h4><i>3</i>You may have tested some of this</h4><p>We saw your sheet in two frames, in euros. You may already open it at the limit. Tell us what you already ran and we will go deeper on the rest.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Your ads, from the Meta Ad Library</div>
+    <h2 class="sec-h">You don’t run ads for the app. <b>Retailers sell the frame, and the app comes with it.</b></h2>
+    <p class="sec-p">Adapty’s ad research finds no paid channels for the Frameo app and no Apple Ads in the US. In the Meta Ad Library, the ads that say “Frameo” are retailers selling the frame as a gift, and Frameo.ai, a different company. So everyone on your sheet already owns a frame or sends to one. They meet Frameo+ when the free plan stops them, at one of three moments. Those three moments become the three phones.</p>
+    <div class="entries" id="entries"></div>
+    <div class="asa"><span>“Med Frameo-appen kan familie og venner sende både billeder, korte videoklip og hilsner”</span><span>“Send photos &amp; videos from your phone to their frame in seconds”</span><span>“Black Friday — 25% Off Frames”</span>Av-Cables.dk and LuvLink on Meta, active on 30 Nov 2026</div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">The five ideas</div>
+    <h2 class="sec-h">Ranked by what we would <b>test first</b>.</h2>
+    <p class="sec-p">Tap any of them to open that change on all three phones.</p>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">Five changes, <b>one sheet every upgrade goes through</b>.</h2>
+    <div class="outc">
+      <div class="osh">
+        <img class="ph" src="img/as8.jpg" alt="">
+        <div class="k">Run together</div>
+        <h3>Every limit answered by the plan that lifts it, yearly first</h3>
+        <div class="nums"><div><b>+15–20%</b><span>purchases</span></div><div><b>+10–15%</b><span>ARPU, from more yearly plans</span></div></div>
+        <p class="cap">Each trigger’s sheet runs as its own A/B test against today’s, judged on revenue per paywall view.</p>
+      </div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>Pass the trigger to the sheet</h4><p>The app already knows why the sheet opened: 34 photos picked, a 1:12 video, a second calendar. In Flow Builder the headline, the first card and the ticked plan read it. Live without an app release.</p></div>
+        <div class="do"><div class="k">Then</div><h4>Free’s limit on each row, Yearly by the month, the 14 days spelled out</h4><p>Your rows, your toggle and your button stay. What changes is what sits next to them: 10 next to 100, 1,42 € next to 16,99 €, day 14 next to “Try 14 days for free”.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Revenue per paywall view, by trigger</h4><p>Adapty reports trials, conversions and refunds per trigger, plan and storefront, so you see which limit sells Frameo+ and which sells Premium.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for Frameo. Your sheet (“Get more out of Frameo”, “Upgrade to stay even more connected and in control.”, the Yearly / Monthly toggle with “-28%”, Frameo+ at 1,99 € a month or 16,99 € a year, Frameo Premium at 6,99 € or 59,99 € with BEST VALUE, the feature rows, “Try 14 days for free” and “Cancel anytime”) is from two frames of your iOS app, shown as captured on the Today step. The same four prices are “Frameo+” and “Frameo Premium” in the German App Store’s in-app purchase list, read on 30 November 2026. The free plan (10 photos or 15-second videos at a time, one synced calendar), the 14-day free trial on both plans, “Downloaded over 30 million times” and Premium’s calendar features are from your App Store listing and frameo.com/subscriptions. 4.9 from 461K ratings is the US App Store. Reviews by TBH123748382, Seiren1, andneiwnndiwnenfn, Sadieruffles, Andy n Julie and DGHIreland are App Store reviews, quoted as written. The “Send to” names, the photos and the calendar samples are from your App Store screenshots and frameo.com; the counts on the phones (34 photos, a 1:12 video) are samples. The retailer ads are from the Meta Ad Library, active on 30 November 2026. 1,42 € is 16,99 € ÷ 12; 5,00 € is 59,99 € ÷ 12.</p>
+  </div></section>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-pw">
+  <div class="wrap pwv">
+    <div class="kick">Prototype · one upgrade sheet, three limits in</div>
+    <h1>Three people hit three limits. <b>One sheet answers each.</b></h1>
+    <p class="sub">Someone who picked 34 holiday photos, someone with a 1:12 video of first steps, someone adding the school calendar. Same prices, same design. Tap the steps, or tap inside any phone: switch Yearly and Monthly, pick a plan, start the trial, close it. Change what they tried or who it’s for under a phone and its sheet rewrites itself.</p>
+    <div class="tools">
+      <div class="seg" id="theme"><button data-th="light" class="on">Light</button><button data-th="dark">Dark</button></div>
+      <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+    </div>
+    <div class="steps" id="steps">
+      <button data-st="today" class="td">Today</button><button data-st="ad">1 · The limit</button><button data-st="pw" class="on">2 · Frameo+</button><button data-st="plans">3 · Plans</button><button data-st="open">4 · Sent</button>
+    </div>
+    <p class="stcap" id="stcap"></p>
+    <div class="dcap" id="dcap"><div class="dcap-in"><span id="dtx"></span><div class="pr"><i id="dpr"></i></div></div></div>
+    <div class="trio" id="trio"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="qr sky">
+      <img class="masc" src="img/p-hero.jpg" alt="">
+      <img class="code" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three sheets in your hand. Every screen is buildable in Adapty Flow Builder and testable against today’s.</p></div>
+      <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w,fill){ return '<svg viewBox="0 0 24 24" fill="'+(fill||'none')+'" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+var XI=SV('<path d="M6 6l12 12M18 6 6 18"/>',2.6), CHECK=SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3);
+var G={ theme:'light', step:'pw' };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* icons, drawn after the ones on your sheet */
+var IC={
+  photos:SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/>',2),
+  video:SV('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',2,'currentColor'),
+  manage:SV('<rect x="3" y="5" width="15" height="12" rx="2"/><path d="M3 14l4-4 3 3 3-3"/><circle cx="19" cy="17" r="3"/><path d="M19 15.5v3M17.5 17h3"/>',1.8),
+  cloud:SV('<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M12 16v-5M9.8 13l2.2-2.2 2.2 2.2"/>',2),
+  plus:SV('<path d="M12 5v14M5 12h14"/>',3),
+  sync:SV('<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16M4 20v-4h4"/>',2),
+  count:SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',2),
+  events:SV('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9.5 15.5l2-1.7 2 1.7"/>',2),
+  timed:SV('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><circle cx="16" cy="16" r="3.2"/>',1.8)
+};
+var CAM=SV('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',2);
+var PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+var ADDP=SV('<circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M19 8v6M16 11h6"/>',2);
+var BACK=SV('<path d="M15 5l-7 7 7 7"/>',2.4);
+var FRM=SV('<rect x="5" y="3" width="14" height="18" rx="1"/>',0,'currentColor');
+
+/* what brought them to the sheet: the moment Free stops them */
+var TR={
+  photos:{n:'Picked 34 photos (Free sends 10)',sh:'34 holiday photos',mt:'Photos',plan:'plus',lead:'photos',
+    head:{rose:'Send all 34 holiday photos to Grandma Rose',kitchen:'Put all 34 holiday photos on your kitchen frame',all:'Send all 34 holiday photos to all four frames'},
+    sub:'Free sends 10 at a time. Frameo+ sends up to 100, in one go.',lim:['Free sends 10 photos at a time','34 selected. Send the first 10, or all of them with Frameo+.']},
+  video:{n:'Picked a 1:12 video (Free sends 15 s)',sh:'a 1:12 video',mt:'Video',plan:'plus',lead:'video',
+    head:{rose:'Send all 1:12 of the first steps to Grandma Rose',kitchen:'Put all 1:12 of the first steps on your kitchen frame',all:'Send all 1:12 of the first steps to all four frames'},
+    sub:'Free sends 15 seconds. Frameo+ sends videos up to 2 minutes.',lim:['Free sends videos up to 15 sec','This one is 1:12. Trim it, or send it whole with Frameo+.']},
+  cal:{n:'Added a 2nd calendar (Free syncs 1)',sh:'a second calendar',mt:'Calendar',plan:'prem',lead:'cal',
+    head:{rose:'Every family calendar, on Grandma Rose’s frame too',kitchen:'Every family calendar, on your kitchen frame',all:'Every family calendar, on all four frames'},
+    sub:'Free syncs 1 calendar. Premium syncs as many as you need, on up to 5 frames, with countdowns.',lim:['Free syncs 1 calendar','“Family” is synced. Add “School” and more with Premium.']},
+  open:{n:'Opened the app (today’s prompt)',sh:'opened the app',mt:'App open',plan:'plus',lead:'open',
+    head:{rose:'Send more of the moments to Grandma Rose',kitchen:'Send more of the moments to your frame',all:'Send more of the moments to all four frames'},
+    sub:'The whole holiday, the whole video, every calendar. From 1,42 € a month.',lim:['',' ']}
+};
+var TO={rose:'Grandma Rose · Living room',kitchen:'Kitchen · my own frame',all:'All four frames'};
+/* the rows on your sheet, with where Free stops (App Store listing, frameo.com/subscriptions) */
+var ROWS={
+  plus:[['photos','Send 100 photos at once','Free: 10'],['video','Send 2 minutes videos','Free: 15 s'],['manage','Manage frame photos remotely',''],['cloud','Cloud backup','']],
+  prem:[['plus','Full Frameo+ package',''],['sync','Unlimited calendar syncs','Free: 1'],['count','Countdown',''],['events','Send events',''],['timed','Calendar timed view','']]
+};
+/* prices: your paywall, in euros = German App Store in-app purchases */
+var PR={plus:{m:['1,99 €','/month'],y:['16,99 €','/year','1,42 € a month']},prem:{m:['6,99 €','/month'],y:['59,99 €','/year','5,00 € a month']}};
+var NAME={plus:['Frameo+','For those who love sharing moments - and staying in control.'],prem:['Frameo Premium','Everything in Frameo+, plus powerful tools for the whole family.']};
+/* reviews, as written, from the App Store */
+var REV={
+  photos:['we now get pictures of our grandkids from Canada to Scotland in an instant','Andy n Julie, App Store review'],
+  video:['I love being able to send little video memories to the frame','andneiwnndiwnenfn, App Store review'],
+  cal:['The calendar option is especially nice as Papa can keep on top of daily appointments while watching the grand kids','Sadieruffles, App Store review'],
+  open:['it keeps her up to date with all her grandchildren’s activities','DGHIreland, App Store review']
+};
+
+/* the three phones: three limits, three people */
+var PH=[
+  {tr:'photos',to:'rose',ring:'#FF2B3D',lab:['Photos · the 11th','Back from a holiday with 34 photos for Grandma.']},
+  {tr:'video',to:'all',ring:'#1D1D1F',lab:['Video · the 16th second','A 1:12 video of first steps for all four frames.']},
+  {tr:'cal',to:'kitchen',ring:'#C8102E',lab:['Calendar · the second one','Wants the school calendar next to the family one.']}
+];
+var COL=PH.map(function(){ return {}; });
+function initCol(i,keep){ var c=COL[i], p=PH[i]; if(!keep||!c.tr){ c.tr=p.tr; c.to=p.to; } c.plan=TR[c.tr].plan; c.per='y'; c.tk=0; return c; }
+PH.forEach(function(p,i){ initCol(i); });
+
+var TCAP={
+  today:'<b>Today.</b> One sheet for every upgrade: “Get more out of Frameo”, the Yearly / Monthly toggle, Frameo+ ticked, Premium marked Best value, “Try 14 days for free”. Shown as captured; tap through both frames.',
+  ad:'<b>Step 1.</b> The moment Free stops them, in your app: a 34-photo selection, a 1:12 video, a second calendar. Tap the red button to meet the sheet.',
+  pw:'<b>Step 2. Proposed:</b> the sheet opens on what they just tried, for the frame they were sending to, with the plan that does it ticked: Frameo+ for photos and video, Premium for calendars.',
+  plans:'<b>Step 3. Proposed:</b> Yearly first, priced by the month. Free’s limit at the end of each row. 4.9 stars and 30M+ downloads by the button, and the 14 days spelled out under it.',
+  open:'<b>Step 4.</b> After the trial starts: sent, all of it, to the frame they chose. The X goes back to sending too. No second paywall.'
+};
+
+function sb(w){ return '<div class="sb'+(w?' w':'')+'"><span>9:41</span><i class="isl"></i><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/></svg></span></div>'; }
+
+/* today: your sheet, as captured */
+var TODAY=['img/today-1.webp','img/today-2.webp'];
+var TNOTE=['1 of 2 · “Get more out of Frameo”: Monthly on, Frameo+ ticked, Premium marked Best value.','2 of 2 · Yearly: 16,99 € and 59,99 € a year, no price by the month; the 14 days only in the button.'];
+function scrToday(i){ var k=COL[i].tk||0;
+  return '<div class="fr-cap" data-act="tnext"><img src="'+TODAY[k]+'" alt=""><div class="tdots">'+TODAY.map(function(x,n){ return '<i'+(n===k?' class="on"':'')+'></i>'; }).join('')+'</div><div class="fr-today">'+TNOTE[k]+' Tap to go on.</div></div>'; }
+
+var PICS=['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p-hero','p-baby'];
+function tabs(on){ var T=[['Gallery','<path d="M5 5h3v3H5zM10.5 5h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zM10.5 10.5h3v3h-3zM16 10.5h3v3h-3zM5 16h3v3H5zM10.5 16h3v3h-3zM16 16h3v3h-3z"/>'],['Calendar','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],['Frames','<rect x="4" y="6" width="16" height="11" rx="1"/><path d="M8 20h8"/>'],['History','<path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6M4 4v4.6h4.6M12 8v4l3 2"/>']];
+  return '<div class="fr-tabs">'+T.map(function(t){ return '<div'+(t[0]===on?' class="on"':'')+'>'+SV(t[1],1.8)+t[0]+'</div>'; }).join('')+'</div>'; }
+
+/* step 1: the moment Free stops them */
+function scrSrc(i){
+  var c=COL[i], T=TR[c.tr], k=T.lead, h='';
+  var top='<div class="fr-top">'+(k==='cal'?'<h5>Calendar</h5>':'<span class="fr-word"></span>')+'<span class="r">'+ADDP+'</span></div>';
+  if(k==='cal'){
+    h=top+'<div class="scr-body" style="padding-bottom:180px"><div class="fr-cal"><div class="fr-week">'+
+      [['Mon 14',[['#CFE3FF','Football 17:00'],['#FFE0A8','Dentist']]],['Tue 15',[['#CFE3FF','Swimming']]],['Wed 16',[['#FFD6DC','Kate’s birthday']]],['Thu 17',[['#CFE3FF','Pick up 15:30']]]].map(function(d){ return '<div><b>'+d[0]+'</b>'+d[1].map(function(e){ return '<em style="background:'+e[0]+';color:#111">'+e[1]+'</em>'; }).join('')+'</div>'; }).join('')+
+      '</div><h6>Synced calendars</h6><div class="fr-calrow"><i class="dot" style="background:#3D7BF7"></i><div>Family<small>Google · on Kitchen</small></div><span class="ok">'+CHECK+'</span></div>'+
+      '<div class="fr-calrow add fr-tap" data-act="open"><span class="pl">'+IC.plus+'</span><div>Add a calendar<small>School · iCloud</small></div></div></div></div>'+
+      '<div class="fr-limit"><i>'+IC.sync+'</i><div><b>'+T.lim[0]+'</b><span>'+T.lim[1]+'</span></div></div>'+tabs('Calendar');
+    return '<div class="fr-app">'+sb()+h+'</div>';
+  }
+  if(k==='video'){
+    h=top+'<div class="fr-big"><img src="img/p-video.jpg" alt=""><span class="pl">'+PLAY+'</span><span class="tm">1:12</span></div>'+
+      '<div class="fr-trim">'+['p-video','p-video','p-video','p-video','p-video','p-video'].map(function(n){ return '<img src="img/'+n+'.jpg" alt="">'; }).join('')+'<span class="win"></span></div><div class="fr-tl"><span>0:00</span><span>0:15 · Free</span><span>1:12</span></div>';
+  } else {
+    h=top+'<div class="fr-big" style="height:'+(k==='open'?300:230)+'px"><img src="img/p-hero.jpg" alt=""></div>'+
+      '<div class="fr-tools"><span class="all">All photos ⌄</span>'+(k==='photos'?'<span class="cnt">34 selected</span>':'')+'</div>'+
+      '<div class="fr-grid"><figure class="cam">'+CAM+'</figure>'+PICS.slice(0,11).map(function(n,j){ return '<figure><img src="img/'+n+'.jpg" alt="">'+(k==='photos'?'<span class="ck">'+CHECK+'</span>':'')+'</figure>'; }).join('')+'</div>';
+  }
+  var lim=k==='open'?'':'<div class="fr-limit"><i>'+(k==='video'?IC.video:IC.photos)+'</i><div><b>'+T.lim[0]+'</b><span>'+T.lim[1]+'</span></div></div>';
+  return '<div class="fr-app">'+sb()+h+lim+(k==='open'?tabs('Gallery'):'')+'<button class="fr-next fr-tap" data-act="open">'+(k==='open'?'Upgrade':'Next')+' ›</button></div>';
+}
+
+/* step 4: sent, on their frame */
+function scrSent(i,mode){
+  var c=COL[i], T=TR[c.tr], k=T.lead, on=mode==='open', to=c.to, P=c.plan==='prem'?'Premium':'Frameo+';
+  var frames=to==='all'?[['Grandma Rose','Living room'],['Kitchen','Kitchen'],['Astrid','Living room'],['Lisa Parker','Office']]:to==='rose'?[['Grandma Rose','Living room']]:[['Kitchen','Kitchen']];
+  var what=k==='cal'?(on?'School calendar synced':'Family calendar only'):k==='video'?(on?'1:12 video sent':'Video waiting'):k==='photos'?(on?'34 photos sent':'34 photos waiting'):'Ready to send';
+  var pic=k==='video'?'p-video':'p-hero';
+  var frame=k==='cal'?'<div class="fr-frame"><div class="cal"><b>Wed 16 · Kate’s birthday today!</b><em style="background:#CFE3FF">Football 17:00 · Family</em><em style="background:#FFE0A8">Parents’ evening 18:30 · School</em><em style="background:#FFD6DC">Roadtrip in 7 days</em></div></div>':
+    '<div class="fr-frame"><img src="img/'+pic+'.jpg" alt=""><span class="lbl">'+esc(frames[0][0])+(k==='photos'?' · 1 of 34':'')+'</span></div>';
+  return '<div class="fr-app">'+sb()+'<div class="fr-top"><span class="l">'+BACK+'</span><span class="fr-word"></span><span class="r">'+ADDP+'</span></div><div class="scr-body"><div class="fr-sent">'+frame+
+    (on?'<div class="fr-ok">'+CHECK+'<div><b>'+P+' is on. 14 days free.</b>'+(k==='cal'?'Countdowns and timed view are ready too.':'Up to 100 photos and 2-minute videos, every time.')+'</div></div>':
+        '<div class="fr-ok" style="background:var(--c-seg)">'+SV('<path d="M12 8v5M12 16v.5"/><circle cx="12" cy="12" r="9"/>',2)+'<div><b>Back where you were</b>'+(k==='photos'?'Send the first 10 now, or come back for the rest.':k==='video'?'Trim it to 15 seconds, or come back to send it whole.':k==='cal'?'Your Family calendar keeps syncing for free.':'Keep sending for free.')+'</div></div>')+
+    '<div class="fr-stat">'+frames.map(function(f){ return '<div><span class="fi">'+FRM+'</span><div style="flex:1">'+esc(f[0])+'<small>'+f[1]+' · Online</small>'+(on?'<div class="fr-prog"><i></i></div>':'')+'</div><span class="ok">'+(on?what.split(' ')[0]==='School'?'Synced':'Sent':'')+'</span></div>'; }).join('')+'</div></div></div>'+tabs(k==='cal'?'Calendar':'History')+'</div>';
+}
+
+/* the first card on the sheet: what they just tried */
+function leadHTML(i){
+  var c=COL[i], k=TR[c.tr].lead;
+  if(k==='photos') return '<div class="fr-lead" data-hl="lead"><div class="fr-strip">'+PICS.slice(0,4).map(function(n){ return '<figure><img src="img/'+n+'.jpg" alt=""></figure>'; }).join('')+'<span class="more">+30</span></div><div class="fr-bar"><span class="a">Free: 10</span><span class="b">Frameo+: all 34, at once</span></div></div>';
+  if(k==='video') return '<div class="fr-lead" data-hl="lead"><div class="fr-vid"><img src="img/p-video.jpg" alt=""><span class="pl">'+PLAY+'</span><span class="tm">1:12</span></div><div class="fr-bar v"><span class="a">0:15</span><span class="b">Frameo+: the whole 1:12</span></div></div>';
+  if(k==='cal') return '<div class="fr-lead" data-hl="lead"><div class="fr-cl"><div><i style="background:#3D7BF7"></i>Family<small>Google · synced</small></div><div><i style="background:#F5A524"></i>School<small>iCloud · with Premium</small></div><div class="cd"><i style="background:#FF2B3D"></i>Kate’s birthday in 7 days<small>Countdown</small></div></div></div>';
+  return '<div class="fr-lead" data-hl="lead"><div class="fr-tri"><div><b>100</b>photos at once</div><div><b>2 min</b>videos</div><div><b>∞</b>calendars</div></div></div>';
+}
+function planHTML(i,k){
+  var c=COL[i], on=c.plan===k, N=NAME[k], p=PR[k][c.per], rows=ROWS[k].slice(), L=TR[c.tr].lead;
+  if(k==='plus'&&L==='video') rows=[rows[1],rows[0],rows[2],rows[3]];
+  return '<button class="fr-plan'+(on?' on':'')+'" data-act="plan" data-p="'+k+'">'+(k==='prem'?'<span class="bv">BEST VALUE</span>':'')+
+    '<div class="tp"><span class="rd">'+(on?CHECK:'')+'</span><span class="nm"><b>'+N[0]+'</b><span>'+N[1]+'</span></span><span class="pr" '+(on?'data-hl="year"':'')+'>'+p[0]+'<small>'+p[1]+'</small>'+(p[2]?'<span class="pm">'+p[2]+'</span>':'')+'</span></div>'+
+    '<div class="fr-feat" '+(on?'data-hl="free"':'')+'>'+rows.map(function(r,n){ var lead=(L==='photos'&&r[0]==='photos')||(L==='video'&&r[0]==='video')||(L==='cal'&&r[0]==='sync');
+      return '<div><span class="ic">'+IC[r[0]]+'</span><span class="'+(lead?'lead':'')+'">'+r[1]+'</span><i class="in">i</i>'+(r[2]?'<span class="fv">'+r[2]+'</span>':'')+'</div>'; }).join('')+'</div></button>';
+}
+function scrPW(i){
+  var c=COL[i], T=TR[c.tr], R=REV[T.lead], p=PR[c.plan][c.per];
+  var bill=c.per==='y'?'<b>Today 0 €</b> · day 14: '+p[0]+' for the year · cancel anytime before':'<b>Today 0 €</b> · day 14: '+p[0]+' a month · cancel anytime';
+  return '<div class="fr-pw">'+sb()+'<div class="fr-sheet"><span class="fr-grab"></span><button class="fr-x" data-act="x" aria-label="Close">'+XI+'</button>'+
+    '<div class="scr-body" style="padding-bottom:6px"><div class="fr-h" data-hl="head">'+esc(T.head[c.to])+'</div><div class="fr-sub">'+T.sub+'</div>'+leadHTML(i)+
+    '<div class="fr-seg" data-hl="seg"><button class="'+(c.per==='y'?'on':'')+'" data-act="per" data-v="y">Yearly <span class="off">-28%</span></button><button class="'+(c.per==='m'?'on':'')+'" data-act="per" data-v="m">Monthly</button></div>'+
+    '<div class="fr-plans" data-hl="plans">'+(c.plan==='prem'?planHTML(i,'prem')+planHTML(i,'plus'):planHTML(i,'plus')+planHTML(i,'prem'))+'</div>'+
+    '<div class="fr-proof" data-hl="proof"><div class="t"><b>4.9</b><span class="fr-st">★★★★★</span><span>461K ratings · downloaded 30M+ times</span></div><q>'+R[0]+'</q><small>'+R[1]+'</small></div>'+
+    '<p class="fr-legal">Payment is charged to your Apple ID when the trial ends. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. Restore purchases · Terms · Privacy</p></div>'+
+    '<div class="scr-foot fr-foot"><div class="fr-near" data-hl="near"><span class="fr-st">★</span><b>4.9</b> · 461K ratings · 30M+ downloads</div><button class="fr-btn" data-act="buy">Try 14 days for free</button><div class="fr-bill" data-hl="tl">'+bill+'</div></div></div></div>';
+}
+
+function stepScr(st){ return st==='plans'?'pw':st; }
+function phoneHTML(i){
+  var c=COL[i], s=c.scr, inner;
+  if(s==='today') inner=scrToday(i); else if(s==='ad') inner=scrSrc(i); else if(s==='open'||s==='closed') inner=scrSent(i,s); else inner=scrPW(i);
+  return '<div class="phone'+(G.theme==='dark'?' dk':'')+'"><section class="scr" data-s="'+s+'">'+inner+'<div class="toast"></div></section></div>';
+}
+function drawCol(i,keep){
+  var box=$('#trio .tcol[data-i="'+i+'"] .pbox'); if(!box) return;
+  var ph=box.querySelector('.phone'), b=box.querySelector('.scr-body'), y=b?b.scrollTop:0;
+  var tmp=document.createElement('div'); tmp.innerHTML=phoneHTML(i);
+  if(ph) box.replaceChild(tmp.firstChild,ph); else box.insertBefore(tmp.firstChild,box.firstChild);
+  if(keep){ var nb=box.querySelector('.scr-body'); if(nb) nb.scrollTop=y; }
+  var pt=$('#trio .tcol[data-i="'+i+'"] .apill .tx'); if(pt) pt.textContent=pillText(i);
+  var mt=$('#trio .tcol[data-i="'+i+'"] .apill .mt'); if(mt) mt.textContent=TR[COL[i].tr].mt;
+}
+function go(i,s){ COL[i].scr=s; drawCol(i); }
+function pillText(i){ var c=COL[i]; return TR[c.tr].sh+' · '+TO[c.to]; }
+function ansHTML(i){ var c=COL[i];
+  return '<div class="ans" data-ans="'+i+'"><label>What they tried<select data-k="tr">'+Object.keys(TR).map(function(k){ return '<option value="'+k+'"'+(k===c.tr?' selected':'')+'>'+TR[k].n+'</option>'; }).join('')+'</select></label><label>Sending to<select data-k="to">'+Object.keys(TO).map(function(k){ return '<option value="'+k+'"'+(k===c.to?' selected':'')+'>'+TO[k]+'</option>'; }).join('')+'</select></label></div>'; }
+function syncAns(i){ var a=$('#trio [data-ans="'+i+'"]'); if(!a) return; $$('select',a).forEach(function(s){ s.value=COL[i][s.dataset.k]; }); }
+document.addEventListener('change',function(e){
+  var s=e.target.closest('[data-ans] select'); if(!s) return; var i=+s.closest('[data-ans]').dataset.ans; COL[i][s.dataset.k]=s.value;
+  if(s.dataset.k==='tr') COL[i].plan=TR[s.value].plan;
+  if(COL[i].scr!=='pw') COL[i].scr='pw'; drawCol(i);
+  $$('#trio .tcol[data-i="'+i+'"] [data-hl=head],#trio .tcol[data-i="'+i+'"] [data-hl=lead]').forEach(pulseEl);
+});
+
+function renderTrio(){
+  $('#trio').innerHTML=PH.map(function(p,i){
+    return '<div class="tcol" data-i="'+i+'" style="--ring:'+p.ring+'"><div class="apill"><span class="mt">'+TR[COL[i].tr].mt+'</span><span class="tx">'+pillText(i)+'</span></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div>'+ansHTML(i)+'</div>';
+  }).join('');
+  PH.forEach(function(p,i){ drawCol(i); });
+}
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]||''; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function offTop(el,b){ var y=0; while(el&&el!==b){ y+=el.offsetTop; el=el.offsetParent; } return y; }
+function setStep(st,keep){ G.step=st; PH.forEach(function(p,i){ initCol(i,keep); COL[i].scr=stepScr(st); }); paintSteps(); PH.forEach(function(p,i){ drawCol(i); syncAns(i); });
+  if(st==='plans') PH.forEach(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$('[data-hl=seg]',box); if(b&&el) b.scrollTop=Math.max(0,offTop(el,b)-14); }); }
+function toast(i,m){ var e=$('#trio .tcol[data-i="'+i+'"] .toast'); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },2200); }
+
+/* taps inside a phone change only that phone */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return;
+  var i=+col.dataset.i, c=COL[i], a=t.dataset.act;
+  if(a==='open'){ c.plan=TR[c.tr].plan; c.per='y'; go(i,'pw'); }
+  else if(a==='plan'){ c.plan=t.dataset.p; drawCol(i,true); }
+  else if(a==='per'){ c.per=t.dataset.v; drawCol(i,true); }
+  else if(a==='tnext'){ if((c.tk||0)<TODAY.length-1){ c.tk=(c.tk||0)+1; drawCol(i); } else toast(i,'Today: the same sheet for everyone'); }
+  else if(a==='buy'){ toast(i,'Apple’s purchase sheet opens here'); clearTimeout(c.bt); c.bt=setTimeout(function(){ if(c.scr!=='pw') return; go(i,'open'); toast(i,'Sending now. 14 days free.'); },1500); }
+  else if(a==='x'){ go(i,'closed'); toast(i,'Back to sending. No second paywall.'); }
+});
+
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; if(w<300) w=Math.max(w,(screen&&screen.width)||390,320); var sc=w>=1240?0.8:w>=900?(w-160)/(3*390):(w-48)/390; sc=Math.min(0.8,Math.max(0.42,sc)); $('#trio').style.setProperty('--sc',sc.toFixed(3)); }
+
+/* ---- the five ideas ---- */
+var IDEAS=[
+  {t:'Open the sheet on what they just tried to send',p:'Your sheet says “Get more out of Frameo” whatever brought someone to it, and one reviewer says it comes “Every time I open the app.” Your free plan stops at three clear moments: the 11th photo, the 16th second of video, the second calendar. Open on that moment, for the frame they were sending to: “Send all 34 holiday photos to Grandma Rose”, with the plan that does it ticked. Frameo+ for photos and video, Premium for calendars.',o:'CR +15–20%',u:'expected',st:'pw',hl:'head',kept:'Kept: your sheet, the toggle, both plan cards, BEST VALUE, “Try 14 days for free”.'},
+  {t:'Show where Free stops, at the end of each row',p:'“Send 100 photos at once” reads like a number. Next to “Free: 10” it reads like the thing they just ran into, and reviewers ask for exactly that: “Just wish you can put more then 10 photos on at a time.” Put Free’s limit at the end of the rows it changes: 10 photos, 15-second videos, 1 calendar. All three are on your listing and your pricing page.',o:'CR +10–20%',u:'expected',st:'plans',hl:'free',kept:'Kept: your rows, your words, your pink icon circles and the (i) behind each.'},
+  {t:'Open on Yearly and price it by the month',p:'In one of your two frames the toggle sits on Monthly, and Yearly shows only “16,99 € /year” behind a grey “-28%”. Open on Yearly and put 1,42 € a month under the price, 5,00 € under Premium’s 59,99 €. Monthly stays one tap away.',o:'CR +5–15%',u:'expected',st:'plans',hl:'year',kept:'Kept: all four prices as your store publishes them, and your “-28%”.'},
+  {t:'Put 4.9 stars and 30 million downloads by the button',p:'Your listing says Frameo has been downloaded over 30 million times, and the US App Store rates it 4.9 from 461K ratings. Your sheet carries none of it. Put one line above the button, and one review under the plans matched to what they tried: photos, video or calendar.',o:'CR +10–15%',u:'expected',st:'plans',hl:'near',kept:'Kept: your users’ words as written.'},
+  {t:'Spell out the 14 free days under the button',p:'“Try 14 days for free” and “Cancel anytime” are there; what happens on day 14 is not. People who already paid for the frame are wary of a second bill: “We already paid for the frame, now leave me alone.” Write it as one line: today 0 €, day 14 16,99 € for the year, cancel anytime before.',o:'CR +3–8%',u:'expected',st:'plans',hl:'tl',kept:'Kept: your button, word for word.'}
+];
+function ideaRow(d){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">See it on the phones →</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'<div class="kept">'+d.kept+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="it" data-idea="'+i+'"><div class="em">0'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'</div></div>'; }).join('');
+/* the three moments: three cards, each opening its phone */
+var ENC=[
+  ['img/p-hero.jpg','The 11th photo','Free sends 10 at a time. <q>Love the frame! Best thing I’ve bought, Just wish you can put more then 10 photos on at a time</q>, TBH123748382 on the App Store.','Photos'],
+  ['img/p-video.jpg','The 16th second','Free sends videos up to 15 seconds; Frameo+ up to 2 minutes. <q>I love being able to send little video memories to the frame</q>, andneiwnndiwnenfn.','Video'],
+  ['img/countdown.png','The second calendar','Free syncs one calendar; Premium syncs as many as you need on up to 5 frames, with countdowns. <q>The calendar option is especially nice</q>, Sadieruffles.','Calendar']
+];
+$('#entries').innerHTML=ENC.map(function(e,i){ return '<div class="en" role="button" tabindex="0" data-phone="'+i+'"><div class="pv"><img src="'+e[0]+'" alt=""><span class="lk"><i></i>'+e[3]+'</span></div><h4>'+e[1]+'</h4><p>'+e[2]+'</p><u>Open its sheet</u></div>'; }).join('');
+
+function pulseEl(el){ if(!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+function toTrio(){ var t=$('#trio'); if(!t) return; var y=t.getBoundingClientRect().top+scrollY-(innerWidth<900?84:Math.max(84,(innerHeight-t.offsetHeight)/2)); window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); }
+var HLOFF={head:200,lead:120,free:150,year:110,proof:160,near:0,tl:0};
+function showIdea(n){
+  var d=IDEAS[n]; stopWalk(); showView('pw'); setStep(d.st);
+  setTimeout(function(){
+    toTrio();
+    $$('#trio [data-hl="'+d.hl+'"]').forEach(function(el){ var b=el.closest('.scr-body'); if(b) b.scrollTop=Math.max(0,offTop(el,b)-(HLOFF[d.hl]||80)); pulseEl(el); });
+  },80);
+}
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(c) showIdea(+c.dataset.idea); });
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-phone]'); if(!c) return; var i=+c.dataset.phone; stopWalk(); showView('pw'); setStep('ad');
+  setTimeout(function(){ toTrio(); var col=$('#trio .tcol[data-i="'+i+'"]'); col.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); pulseEl($('.phone',col)); },80); });
+
+/* ---- views ---- */
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); q.delete('step'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); scrollTo(0,0); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st,true); }); });
+$$('#theme button').forEach(function(b){ b.addEventListener('click',function(){ G.theme=b.dataset.th; $$('#theme button').forEach(function(x){ x.classList.toggle('on',x===b); }); $$('#trio .phone').forEach(function(p){ p.classList.toggle('dk',G.theme==='dark'); }); }); });
+
+/* ---- the 30-second walkthrough: drives the real phones ---- */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){
+  var col=$('#trio .tcol[data-i="'+i+'"]'), box=$('.pbox',col), el=$(sel,box), f=$('.finger',box); if(!el) return;
+  var b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px';
+  await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk);
+}
+async function scrollAll(sel,off,tk){ var bs=PH.map(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(sel,box); return b&&el?[b,b.scrollTop,Math.max(0,offTop(el,b)-off)]:null; }).filter(Boolean), t0=performance.now();
+  while(true){ var k=Math.min(1,(performance.now()-t0)/600), e=1-Math.pow(1-k,3); bs.forEach(function(x){ x[0].scrollTop=x[1]+(x[2]-x[1])*e; }); if(k>=1) break; await wait(16,tk); } }
+function pulseAll(hl){ $$('#trio [data-hl="'+hl+'"]').forEach(pulseEl); }
+async function startWalk(){
+  stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough';
+  var t0=performance.now();
+  try{
+    setStep('ad'); toTrio();
+    cap('Three limits of the free plan: the 11th photo, the 16th second of video, the second calendar.',8); await wait(2400,tk);
+    await tap(0,'[data-act=open]',tk); go(1,'pw'); go(2,'pw');
+    cap('The sheet opens on what they tried, for the frame they were sending to, with the right plan ticked.',22); pulseAll('head'); await wait(1700,tk); pulseAll('lead'); await wait(1400,tk);
+    await scrollAll('[data-hl=seg]',14,tk);
+    cap('Yearly first, priced by the month: 1,42 € for Frameo+, 5,00 € for Premium.',38); pulseAll('year'); await wait(1800,tk);
+    await tap(0,'[data-v=m]',tk); await wait(500,tk); await tap(0,'[data-v=y]',tk); await wait(300,tk);
+    await scrollAll('[data-hl=free]',150,tk);
+    cap('Where Free stops, at the end of each row: 10 photos, 15 seconds, 1 calendar.',54); pulseAll('free'); await wait(2000,tk);
+    var s=$('#trio .tcol[data-i="1"] [data-k=to]'); s.value='rose'; s.dispatchEvent(new Event('change',{bubbles:true}));
+    cap('Change who it’s for and it rewrites: all 1:12 of the first steps, for Grandma Rose.',68); await wait(1900,tk);
+    await scrollAll('[data-hl=proof]',160,tk);
+    cap('4.9 from 461K ratings and 30M+ downloads by the button, the 14 days spelled out under it.',84); pulseAll('near'); pulseAll('tl'); await wait(1800,tk);
+    cap('One tap to Apple’s sheet. The X goes back to sending. No second paywall.',94); await tap(2,'[data-act=x]',tk); await wait(400,tk); await tap(0,'[data-act=buy]',tk); await wait(1900,tk);
+    cap('That’s the sheet. Every part of it buildable in Flow Builder.',100); console.log('walkthrough ms',Math.round(performance.now()-t0));
+    await wait(1200,tk); stopWalk(); setStep('pw');
+  }catch(e){}
+}
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on&&b.id==='wt'){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted) return; if(e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,#theme,.tabs,.nav')) stopWalk(); },true);
+
+/* hero: your photos rising, the way they arrive on a frame */
+(function(){
+  var L=['p1','p-hero','p2','p3','p-baby','p6','p7','p9','p10','p5'];
+  var h=''; L.forEach(function(n,k){ h+='<img class="ls" src="img/'+n+'.jpg" alt="" style="left:'+((k%4)*25+2)+'%;animation-delay:-'+(k*2.1)+'s">'; }); $('#rise').innerHTML=h;
+})();
+
+renderTrio(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('pageshow',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+(function(){ var q=new URLSearchParams(location.search), st=q.get('step'); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(st) setStep(st); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='b1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>

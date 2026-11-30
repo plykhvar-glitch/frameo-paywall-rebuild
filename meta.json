@@ -1,0 +1,20 @@
+{
+  "scope": "paywall",
+  "flows": [
+    { "channel": "In-app: Free photo limit", "headline": "Send all 34 holiday photos to Grandma Rose", "paywall_opens_on": "Frameo+ · Yearly", "note": "14 days free" },
+    { "channel": "In-app: Free video limit", "headline": "Send all 1:12 of the first steps to all four frames", "paywall_opens_on": "Frameo+ · Yearly", "note": "14 days free" },
+    { "channel": "In-app: Free calendar limit", "headline": "Every family calendar, on your kitchen frame", "paywall_opens_on": "Frameo Premium · Yearly", "note": "14 days free" }
+  ],
+  "today": { "text": "one sheet for every upgrade: “Get more out of Frameo”, the Yearly / Monthly toggle, Frameo+ ticked, Premium marked Best value, “Try 14 days for free”", "source": "audit_frames" },
+  "prices": { "frameo_plus": { "monthly": "1,99 €", "yearly": "16,99 €" }, "premium": { "monthly": "6,99 €", "yearly": "59,99 €" }, "trial": "14 days", "source": "your paywall frames; German App Store in-app purchases; App Store listing" },
+  "asks": [],
+  "paywall": { "uses_answers": false },
+  "rebuild": "the sheet opens on the photo, video or calendar the free plan just stopped, with the plan that does it ticked",
+  "ideas": [
+    { "n": 1, "title": "Open the sheet on what they just tried to send", "screen": "Frameo+", "outcome": "CR +15–20%" },
+    { "n": 2, "title": "Show where Free stops, at the end of each row", "screen": "Plans", "outcome": "CR +10–20%" },
+    { "n": 3, "title": "Open on Yearly and price it by the month", "screen": "Plans", "outcome": "CR +5–15%" },
+    { "n": 4, "title": "Put 4.9 stars and 30 million downloads by the button", "screen": "Plans", "outcome": "CR +10–15%" },
+    { "n": 5, "title": "Spell out the 14 free days under the button", "screen": "Plans", "outcome": "CR +3–8%" }
+  ]
+}
